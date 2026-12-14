@@ -2,7 +2,7 @@
 """English-Chinese medical glossary tool (stdlib only).
 
 Commands:
-  lookup QUERY [--all]           Find a term in the main glossary, then the external list.
+  lookup QUERY [--all]           Find a term in the main glossary, then an optional local list.
                                  QUERY may be English or Chinese; matching is case-insensitive.
   check FILE [--source SRC]      Check a translation: forbidden translations ("NOT ..." in notes)
                                  and glossary terms whose English appears in SRC (default: FILE
@@ -71,11 +71,17 @@ def forbidden(rows: list[list[str]]) -> list[tuple[str, str]]:
 
 def cmd_lookup(args: argparse.Namespace) -> int:
     q = args.query.strip().lower()
+    if not q:
+        print("query cannot be empty", file=sys.stderr)
+        return 2
     found = False
     for label, path in (("主表", MAIN), ("外部表·未核", EXTERNAL)):
         if not path.exists():
             continue
         rows = read_rows(path)
+        if any(len(r) != 3 for r in rows):
+            print(f"expected 3 tab-separated columns in {path.name}", file=sys.stderr)
+            return 2
         exact = [r for r in rows if q in (r[0].lower(), head_term(r[1]).lower()) or q in abbreviations(r)]
         if CJK.search(q):
             partial = [r for r in rows if r not in exact and q in r[1].lower()]
@@ -164,11 +170,14 @@ def cmd_lint(_: argparse.Namespace) -> int:
 
 
 def cmd_add(args: argparse.Namespace) -> int:
-    rows = read_rows(MAIN)
-    if any(r[0].lower() == args.source.lower() for r in rows):
-        print(f"already in glossary: {args.source}（修改已有条目请直接编辑并在 notes 说明原因）", file=sys.stderr)
-        return 2
     new = [args.source.strip(), args.target.strip(), args.notes.strip()]
+    if any("\t" in field or len(field.splitlines()) > 1 for field in new):
+        print("fields must not contain tabs or line breaks", file=sys.stderr)
+        return 2
+    rows = read_rows(MAIN)
+    if any(sort_key(r) == sort_key(new) for r in rows):
+        print(f"already in glossary: {new[0]}（修改已有条目请直接编辑并在 notes 说明原因）", file=sys.stderr)
+        return 2
     problems = lint_rows([new], HEADER)
     if problems:
         print("\n".join(problems), file=sys.stderr)

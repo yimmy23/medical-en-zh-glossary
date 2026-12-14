@@ -78,6 +78,25 @@ class GlossaryTest(unittest.TestCase):
         self.assertIn("standardised mean difference", out)
         self.assertEqual(self.run_cli("lookup", "ind")[0], 1)  # not a substring of "indication"
 
+    def test_reject_blank_query(self):
+        self.assertEqual(self.run_cli("lookup", "  "), (2, ""))
+
+    def test_external_list_is_optional_and_only_used_for_lookup(self):
+        self.assertEqual(self.run_cli("lookup", "local sample")[0], 1)
+        glossary.EXTERNAL.write_text(
+            "source\ttarget\tnotes\nlocal sample\t本地示例\tNOT 其他译法\n"
+            "confounding by indication\t其他译法\t未核\n", encoding="utf-8"
+        )
+        self.assertIn("[外部表·未核]", self.run_cli("lookup", "local sample")[1])
+        self.assertNotIn("其他译法", self.run_cli("lookup", "confounding by indication")[1])
+        self.assertIn("其他译法", self.run_cli("lookup", "confounding by indication", "--all")[1])
+        self.assertEqual(self.run_cli("check", self.write("t.md", "其他译法"))[0], 0)
+
+    def test_malformed_local_list_reports_invalid_input(self):
+        glossary.EXTERNAL.write_text("source\ttarget\tnotes\nbroken\n", encoding="utf-8")
+        self.assertEqual(self.run_cli("lookup", "broken")[0], 2)
+        self.assertEqual(self.run_cli("lookup", "适应证混杂")[0], 0)
+
     def test_add_inserts_sorted_and_rejects_duplicates(self):
         code, _ = self.run_cli("add", "estimand", "估计目标（estimand）", "ICH E9(R1) 中文版")
         self.assertEqual(code, 0)
@@ -85,6 +104,18 @@ class GlossaryTest(unittest.TestCase):
         self.assertEqual(sources, sorted(sources, key=str.lower))
         self.assertEqual(self.run_cli("add", "Estimand", "估计目标")[0], 2)
         self.assertEqual(self.run_cli("lint")[0], 0)
+
+    def test_add_preserves_file_on_invalid_input(self):
+        before = self.main.read_bytes()
+        for source, target, notes in [
+            ("  Confounding by indication ", "适应证混杂", ""),
+            ("new\tterm", "新词", ""),
+            ("new term", "新\n词", ""),
+            ("new term", "新词", "换行\r分隔"),
+        ]:
+            with self.subTest(source=source, target=target, notes=notes):
+                self.assertEqual(self.run_cli("add", source, target, notes)[0], 2)
+                self.assertEqual(self.main.read_bytes(), before)
 
     def test_lint_reports_unsorted_and_halfwidth_brackets(self):
         self.main.write_text(

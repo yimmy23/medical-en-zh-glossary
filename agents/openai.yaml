@@ -1,0 +1,4 @@
+interface:
+  display_name: "医学英汉术语表"
+  short_description: "双向查询胸部肿瘤、临床研究与统计术语，检查中文译文中的用词"
+  default_prompt: "请用 $medical-en-zh-glossary 对照英文原文检查中文译文，列出需要复核的术语、行号和建议译法。"

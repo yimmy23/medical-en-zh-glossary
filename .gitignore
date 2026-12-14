@@ -1,2 +1,5 @@
 .DS_Store
 __pycache__/
+
+# Optional, locally supplied lookup data
+/references/external-medical-translator.tsv

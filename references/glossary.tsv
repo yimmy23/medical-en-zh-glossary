@@ -1,41 +1,65 @@
 source	target	notes
 adjuvant immunotherapy	辅助免疫治疗	术后
 anaplastic lymphoma kinase	间变性淋巴瘤激酶（anaplastic lymphoma kinase，ALK）	后续用 ALK
+area under the curve	曲线下面积（area under the curve，AUC）	来源：术语在线·核医学名词
 average treatment effect in the overlap population	重叠人群平均治疗效应（ATO）	缩写 ATO
+bilobectomy	双肺叶切除术	来源：术语在线·医学名词第六分册；CMA 肺癌指南 2025
 borderline resectable	临界可切除	
 bulky	bulky	保留英文或「巨块型」；≠ N2b（按站点数）
+Charlson comorbidity index	Charlson 合并症指数（Charlson comorbidity index，CCI）	来源：中华消化外科杂志 DOI 10.3760/cma.j.cn115610-20220403-00179；另见 Charlson 共病指数
 clinical data repository	临床数据仓库（clinical data repository，CDR）	后续用 CDR
 clone-censor-weight	克隆-删失-加权（clone-censor-weight，CCW）	后续用 CCW
+Common Terminology Criteria for Adverse Events	常见不良事件评价标准（Common Terminology Criteria for Adverse Events，CTCAE）	来源：中华放射肿瘤学杂志 DOI 10.3760/cma.j.cn113030-20250908-00345；竞争译法 不良事件通用术语标准（非中华期刊用法）
+complete response	完全缓解（complete response，CR）	RECIST；来源：术语在线·核医学名词
 confidence interval	置信区间（confidence interval，CI）	常用 95% CI
+conflict of interest	利益冲突	来源：术语在线·自然辩证法名词（医学伦理学）；中华医学会系列杂志稿约通则
 confounding by indication	适应证混杂（confounding by indication）	NOT 指征混杂/指示混杂
 consolidation immunotherapy	巩固免疫治疗	dCRT 后（PACIFIC 范式）
+cumulative incidence	累积发生率	竞争风险语境；来源：中华流行病学杂志 2017;38(8) 竞争风险模型一文
 definitive chemoradiotherapy	根治性放化疗（definitive chemoradiotherapy，dCRT）	concurrent=同步；后续用 dCRT
+diffusing capacity of the lung for carbon monoxide	肺一氧化碳弥散量（diffusing capacity of the lung for carbon monoxide，DLCO）	来源：中华结核和呼吸杂志 2007;30(10):723；术语在线·呼吸病学名词另作 肺弥散量
 disease control rate	疾病控制率（disease control rate，DCR）	后续用 DCR
 disease-free survival	无病生存期（disease-free survival，DFS）	后续用 DFS
 driver-negative	驱动基因阴性	或 无可靶向驱动变异
 E-value	E 值（E-value）	保留 E-value；数字与 E 间半角空格
+ECOG performance status	美国东部肿瘤协作组体力状况评分（ECOG performance status score）	来源：术语在线·肝病学名词；主表采用此译；中华医学会肺癌临床诊疗指南 2025 作 功能状态评分；体能状态 未见权威来源
 effective sample size	有效样本量（effective sample size，ESS）	后续用 ESS
 epidermal growth factor receptor	表皮生长因子受体（epidermal growth factor receptor，EGFR）	后续用 EGFR
 estimand	估计目标（estimand）	ICH E9(R1) 中文版用语
 event-free survival	无事件生存期（event-free survival，EFS）	后续用 EFS
+exchangeability	可交换性（exchangeability）	因果推断；来源：中华流行病学杂志 2019;40(11)、2021;42(10)
+Fisher-Freeman-Halton exact test	Fisher–Freeman–Halton 精确检验	来源：中华流行病学杂志 2023（作 精确性检验，同义）
+forced expiratory volume in 1 s	第 1 秒用力呼气容积（forced expiratory volume in 1 s，FEV1）	来源：术语在线·呼吸病学名词
+frailty	衰弱	来源：术语在线·老年医学名词；流行病学名词征求意见稿作 虚弱
 grace period	宽限期（grace period）	目标试验模拟中开始治疗的宽限期；常用译法，未核规范来源
 guarantee-time bias	保证时间偏倚（guarantee-time bias）	与 immortal-time bias 相关但不等同；常用译法，未核规范来源
 hazard ratio	风险比（hazard ratio，HR）	统计语境 HR 保留
 immortal time	永生时间（immortal time）	与 immortal-time bias 统一；❗NOT 不死时间
 immortal-time bias	永生时间偏倚（immortal-time bias）	❗NOT 不朽时间偏倚
+induction chemoimmunotherapy	诱导化学免疫治疗	与 neoadjuvant chemoimmunotherapy 一致；来源：中华放射肿瘤学杂志 DOI 10.3760/cma.j.cn113030-20251020-00398 关键词；另见用法 化免诱导
 institutional review board	机构审查委员会（institutional review board，IRB）	后续用 IRB
 intention-to-treat	意向性治疗分析（intention-to-treat，ITT）	维护者选定（2026-10-19）；-like 指分组方式时译“类意向性治疗”；后续用 ITT
 International Association for the Study of Lung Cancer	国际肺癌研究协会（IASLC）	保留 IASLC
 inverse-probability-of-censoring weights	删失逆概率加权（inverse-probability-of-censoring weights，IPCW）	后续用 IPCW
 Kaplan-Meier	Kaplan-Meier 生存分析	维护者选定（2026-10-19）；曲线=Kaplan-Meier 曲线；西文与中文间半角空格
+knockdown	敲低	英文术语核对 NLM MeSH D055785 https://meshb.nlm.nih.gov/record/ui?ui=D055785；中文为常用译法，未核规范来源；不同于 knockout（敲除）。
 landmark analysis	界标分析	landmark→界标；❗NOT 地标；milestone 另译 里程碑（区分）；全文统一
 landmark population	界标人群	landmark→界标
 lobectomy	肺叶切除术	
+locoregional recurrence	局部区域复发	来源：CSCO NSCLC 指南 2024（术后放疗）
+lung adenocarcinoma	肺腺癌	《肿瘤防治研究》2015;42(7):687-692 中英题名，doi:10.3971/j.issn.1000-8578.2015.07.010
+lung colonisation	肺定植	肿瘤语境；JoVE 研究方法论文中文题名 https://www.jove.com/cn/v/56332/practical-considerations-studying-metastatic-lung-colonization；不等同于自发转移
 major pathological response	主要病理缓解（major pathological response，MPR）	后续用 MPR
+maximum standardised uptake value	最大标准摄取值（maximum standardized uptake value，SUVmax）	来源：术语在线·核医学名词；中华核医学与分子影像杂志；竞争译法 最大标准化摄取值
 mediastinal lymph node dissection	纵隔淋巴结清扫	
 milestone	里程碑	milestone EFS=里程碑 EFS；❗区别于 landmark=界标（设计/人群）
+minimally invasive surgery	微创手术	来源：中华医学会肺癌临床诊疗指南（2025版）；术语在线·普通外科学名词作 微创外科
+missing not at random	非随机缺失（missing not at random，MNAR）	来源：中华流行病学杂志 2021;42(10)（李业棉等）
 multi-station	多站	N2b
+multidisciplinary team	多学科团队（multidisciplinary team，MDT）	来源：2020版肺癌多学科团队诊疗中国专家共识；CSCO NSCLC 指南 2024
+multiple imputation	多重插补（multiple imputation，MI）	来源：中华流行病学杂志 2021;42(10)（李业棉等）
 National Cancer Database	美国国家癌症数据库（National Cancer Database，NCDB）	后续用 NCDB
+natural cubic spline	自然样条（natural cubic spline）	来源：中华流行病学杂志 2017 自然样条函数；术语在线·数学名词 cubic spline=三次样条
 neoadjuvant chemoimmunotherapy	新辅助化学免疫治疗	简称化免；NOT 新辅助放化疗
 nodal downstaging	淋巴结降期	ypN（仅手术臂可得）
 non-small-cell lung cancer	非小细胞肺癌（non-small-cell lung cancer，NSCLC）	后续用 NSCLC
@@ -43,19 +67,43 @@ objective response rate	客观缓解率（objective response rate，ORR）	后�
 odds ratio	比值比（odds ratio，OR）	
 overall survival	总生存期（overall survival，OS）	后续用 OS
 overlap weighting	重叠加权（overlap weighting）	
+partial response	部分缓解（partial response，PR）	RECIST；来源：术语在线·核医学名词
 pathological complete response	病理完全缓解（pathological complete response，pCR）	后续用 pCR
+penalised likelihood	罚似然	Firth 罚似然 logistic 回归；profile=轮廓罚似然；来源：术语在线·数学名词（罚似然函数、最大罚似然估计）；常见非规范写法 惩罚似然
+per-protocol	符合方案	per-protocol set=符合方案集；analysis=符合方案分析；来源：术语在线·核医学名词、肠外肠内营养学名词
+pneumonectomy	全肺切除术	来源：术语在线·医学名词第六分册
+potentially resectable	潜在可切除	来源：中华医学会肺癌临床诊疗指南（2025版），中华肿瘤杂志 2025;47(9)
+predictive mean matching	预测均值匹配（predictive mean matching，PMM）	来源：中华流行病学杂志 2021;42(10)（李业棉等）
 prevalent-user bias	现行使用者偏倚（prevalent-user bias）	ICH M14 中文版用语（现使用者=prevalent user）；❗NOT 现患用户偏倚/现用者偏倚
+programmed cell death protein 1	程序性死亡受体 1（programmed cell death protein 1，PD-1）	来源：术语在线·妇科肿瘤学名词
+programmed death-ligand 1	程序性死亡受体配体 1（programmed death-ligand 1，PD-L1）	来源：术语在线·妇科肿瘤学名词；CMA 肺癌指南 2025
 progression-free survival	无进展生存期（progression-free survival，PFS）	后续用 PFS
 propensity score	倾向性评分	全文统一「倾向性评分」
 proportional hazards	比例风险	PH 假定=proportional-hazards assumption
 R0 resection	R0 切除	保留 R0
+recurrence-free survival	无复发生存期（recurrence-free survival，RFS）	来源：肿瘤学杂志 2023;29(2)，脉管瘤栓对ⅠA期肺腺癌患者术后无复发生存期的影响分析；SinoMed https://www.sinomed.ac.cn/article.do?ui=2023264603；后续用 RFS
 resectability	可切除性	
+residual confounding	残余混杂	来源：全国科技名词委《流行病学名词》2025 征求意见稿 2.6.3.2
 response evaluation criteria in solid tumors	实体瘤疗效评价标准（response evaluation criteria in solid tumors，RECIST）	后续用 RECIST
 restaging	再分期	
 restricted mean survival time	限制性平均生存时间（restricted mean survival time，RMST）	后续用 RMST
+ribosome nascent-chain complex	核糖体-新生肽链复合物	研究团队中文术语：https://translatome.net/methods.html；首次展开 RNC；RNC-seq 与核糖体足迹测序不同
+Schoenfeld residuals	Schoenfeld 残差	scaled=标化 Schoenfeld 残差；来源：中华流行病学杂志 2017;38(8) 竞争风险模型一文
+sensitivity analysis	敏感性分析	来源：全国科技名词委《流行病学名词》2025 征求意见稿 3.6.2.2.8；术语在线·食品科学技术名词
+short hairpin RNA	短发夹 RNA	来源：Thermo Fisher 细胞培养基础手册中文版；https://documents.thermofisher.com/TFS-Assets/BID/Handbooks/gibco-cell-culture-basics-handbook-zh.pdf；首次展开 shRNA
 single-station	单站	N2a
+sleeve lobectomy	袖式肺叶切除术	来源：中华医学会肺癌临床诊疗指南（2025版）；术语在线·医学名词第六分册作 支气管袖状肺叶切除术
+stable disease	疾病稳定（stable disease，SD）	RECIST；来源：术语在线·核医学名词
 standardised mean difference	标准化均数差（standardised mean difference，SMD）	British 拼写源词
+tandem mass tag	串联质量标签	来源：Thermo Fisher TMT 官方中文页 https://www.thermofisher.cn/cn/zh/home/life-science/protein-biology/protein-mass-spectrometry-analysis/protein-quantitation-mass-spectrometry/tandem-mass-tag-systems.html；首次展开 TMT
 target trial	目标试验	❗NOT 靶向试验（靶向=targeted therapy）；全文统一
 target trial emulation	目标试验模拟	❗NOT 靶向试验模拟
+third-position GC content	密码子第三位 GC 含量	来源：菌物学报 2018;37(11):1454-1465，doi:10.13346/j.mycosystema.180219；GC3
 time zero	零时点	time zero / t0
+transfer RNA	转运 RNA	术语来源：T/CHIA 41.1-2023 非编码RNA注释标准，3.3；https://www.chim.org.cn/zzs/zzdt/202402/7c9b77b2baa6447c96b62db2587d9720/files/6bfb33f93c8d4bfaa2305892527e3e34.pdf；首次可展开 transfer RNA，tRNA
+translation ratio	翻译比率	原研究团队暨南大学中文介绍：https://sky.jnu.edu.cn/2013/0327/c2710a49547/page.psp；TR=RNC-mRNA/总mRNA；不等同于蛋白丰度。
+translational control	翻译调控	原团队中文研究介绍 https://cqb.pku.edu.cn/zyli/info/1041/1117.htm；对应 PLoS Comput Biol doi:10.1371/journal.pcbi.1010641
+treatment-related adverse event	治疗相关不良事件	来源：CSCO NSCLC 指南 2024；术语在线 adverse event=不良事件
+tumour proportion score	肿瘤细胞阳性比例分数（tumor proportion score，TPS）	PD-L1；来源：Ⅳ期原发性肺癌中国治疗指南(2021年版)，中华肿瘤杂志；竞争译法 肿瘤比例评分（未见权威来源）
 tyrosine kinase inhibitor	酪氨酸激酶抑制剂（tyrosine kinase inhibitor，TKI）	后续用 TKI
+Wilcoxon rank-sum test	Wilcoxon 秩和检验	来源：术语在线·数学名词 rank sum test=秩和检验

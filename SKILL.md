@@ -1,53 +1,53 @@
 ---
 name: medical-en-zh-glossary
-description: English-Chinese medical terminology glossary for academic translation in thoracic oncology, lung cancer, clinical research methodology and biostatistics (target trial emulation, causal inference, survival analysis). Look up the standard Chinese for an English term or the reverse, check a translation for forbidden or inconsistent terms, and add verified terms. Use when translating or reviewing medical manuscripts, abstracts, reviewer comments or response letters between English and Chinese, or when the user asks 查术语、这个词怎么译、术语对不对、补术语、检查译文术语、医学翻译术语表.
+description: Look up English and Chinese medical terms or abbreviations and check Chinese translations against an English source. Use for terminology questions and bilingual review of medical manuscripts, abstracts, reviewer comments and response letters, especially in thoracic oncology, clinical research and biostatistics. 适用于医学英汉术语查询、缩写核对、译文术语检查和术语补录。
 license: CC0-1.0
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
-# Medical English-Chinese Glossary
+# Medical English–Chinese Glossary
 
-Goal: every term in a translation matches the main glossary; terms outside it are verified against an authoritative source or marked 待核; no forbidden translation remains.
+Run the commands from the skill directory with Python 3.9+ (standard library only).
+Resolve input paths relative to the user's working directory before changing directories.
+Use UTF-8 plain text or Markdown. The script runs locally.
 
-Run commands from this skill's directory. They need only Python 3.9+.
-
-## Before translating: look up terms
+## Look up a term
 
 ```bash
-python3 scripts/glossary.py lookup "confounding by indication"   # English or Chinese query
+python3 scripts/glossary.py lookup "confounding by indication"
+python3 scripts/glossary.py lookup "适应证混杂"
+python3 scripts/glossary.py lookup "RFS" --all
 ```
 
-- `[主表]` hit: use `target` as written. First mention uses the full form; later mentions follow `notes` (for example 后续用 ITT).
-- Only an `[外部表·未核]` hit, or no hit: the external list is a lead, not a standard. Verify against an authoritative source first (ICH guideline Chinese editions, 全国科学技术名词审定委员会, 人卫版 textbooks, 中华医学会 journals, CSCO guidelines). If nothing authoritative is found, mark the term 待核 in the translation and tell the user.
+- For a `[主表]` match, read the context and notes in [the main glossary](references/glossary.tsv). Give the first-mention form and any abbreviation that fits the passage. Honor the user's specified journal or project terminology.
+- Distinguish cited sources, editorial preferences and terms marked 未核规范来源. If the query is ambiguous, use the surrounding sentence to resolve it or ask for context.
+- Treat `[外部表·未核]` matches as leads. For missing or uncertain terms, consult the relevant Chinese guideline, terminology standard or specialist publication when available. Mark unresolved wording 待核 and explain what remains uncertain.
+- An exact main match suppresses the optional local list. Use `--all` for all matches. If a local list is supplied at `references/external-medical-translator.tsv`, it uses the same three columns and only affects lookup.
 
-## After translating: check
+## Check a translation
 
 ```bash
-python3 scripts/glossary.py check translation.md                    # bilingual file
-python3 scripts/glossary.py check translation.md --source source.md # Chinese-only output
+# Bilingual file
+python3 scripts/glossary.py check bilingual.md
+# Separate Chinese translation and English source
+python3 scripts/glossary.py check zh.md --source en.md
 ```
 
-Two kinds of finding, each with a line number:
+For 禁用, inspect the flagged translation line against the original context.
+For 译文未见, inspect the source line and check for an alternative rendering or an abbreviation.
+The script looks for the Chinese term anywhere in the document and does not align sentences.
+Report actionable findings with the filename, line, wording and suggested correction. Explain any context-dependent exceptions. A clean scan does not establish translation accuracy.
 
-1. 禁用: a translation listed as `NOT ...` in the glossary notes appears.
-2. 译文未见: an English glossary term appears in the source, but its Chinese is missing from the translation, which usually means a different rendering was used.
+## Maintain the glossary
 
-Exit 0 means clean. Exit 1 means review each finding: fix real errors; keep wording that fits the context (for example an abbreviation already introduced) and say why.
-
-## Adding terms
-
-Add only verified terms or terms the user has chosen:
+Only edit the main table when the task includes glossary maintenance. Check for an existing entry first. Add verified or user-selected terms with a source or a clear note about their status.
 
 ```bash
-python3 scripts/glossary.py add "estimand" "估计目标（estimand）" "ICH E9(R1) 中文版用语"
+python3 scripts/glossary.py add "$english" "$chinese" "$notes"
 python3 scripts/glossary.py lint
 ```
 
-`add` inserts in sorted order and refuses duplicates. Edit an existing row by hand and give the reason in `notes`. In `notes`, cite the source or write 常用译法，未核规范来源, and record known wrong renderings as `NOT a/b`.
+Keep the UTF-8 tab-separated columns `source`, `target` and `notes`. Use full-width Chinese parentheses in the first-mention form. Record discouraged translations as `NOT a/b` followed by a full-width semicolon if more notes follow. Edit existing rows in place and explain changes in the notes.
 
-## Files
-
-- `references/glossary.tsv`: main glossary, the standard. Columns `source`, `target` (first-mention form, full-width brackets), `notes`.
-- `references/external-medical-translator.tsv`: about 4,000 unverified terms imported from an external list; lookup leads only.
-- `scripts/glossary.py`: lookup, check, lint, add.
+Exit codes are 0 for success, 1 for no lookup match or check/lint findings, and 2 for invalid arguments or rejected additions.
